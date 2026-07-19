@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import ContactForm from "@/components/ContactForm";
+import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+
+export const metadata: Metadata = { title: "Contact" };
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Start a project"
+        title={["LET'S", "MAKE IT."]}
+        intro="Tell us what you're building. We'll come back within one business day with thoughts, questions, and a way forward."
+      />
+
+      <section className="container-x grid gap-16 pb-32 lg:grid-cols-[1fr_0.8fr]">
+        <ContactForm />
+
+        <aside className="space-y-10">
+          <div>
+            <p className="eyebrow mb-5">Reach us directly</p>
+            <ul className="space-y-4">
+              {[
+                { i: FiMail, l: "hello@lumen.studio", h: "mailto:hello@lumen.studio" },
+                { i: FiPhone, l: "+1 (415) 555-0199", h: "tel:+14155550199" },
+              ].map(({ i: Icon, l, h }) => (
+                <li key={l}>
+                  <a href={h} className="group flex items-center gap-4 text-lg text-bone/90 transition-colors hover:text-bone">
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-ember">
+                      <Icon />
+                    </span>
+                    {l}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="eyebrow mb-5">Studios</p>
+            <ul className="space-y-5">
+              {[
+                ["Los Angeles", "12 Warehouse Row, CA 90013"],
+                ["London", "40 Rivington Street, EC2A"],
+                ["Tokyo", "3-2-1 Shibuya, 150-0002"],
+              ].map(([city, addr]) => (
+                <li key={city} className="flex gap-4">
+                  <FiMapPin className="mt-1 text-ember" />
+                  <div>
+                    <p className="font-medium text-bone">{city}</p>
+                    <p className="text-sm text-muted">{addr}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass rounded-2xl p-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Studio hours</p>
+            <p className="mt-2 text-bone">Mon–Fri · 9:00–18:00 (local)</p>
+          </div>
+        </aside>
+      </section>
+    </>
+  );
+}

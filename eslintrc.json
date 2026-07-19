@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { Bebas_Neue, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const display = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+const body = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+
+const SITE = "https://lumen.studio";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: {
+    default: "Lumen — Cinematic Creative Production Studio",
+    template: "%s · Lumen Studio",
+  },
+  description:
+    "Lumen is a premium creative production studio specializing in brand films, commercial video, CGI, photography, and AI content for the world's most ambitious brands.",
+  keywords: [
+    "creative agency",
+    "brand films",
+    "commercial video production",
+    "CGI studio",
+    "photography",
+    "AI content",
+    "motion graphics",
+    "drone videography",
+  ],
+  openGraph: {
+    title: "Lumen — Cinematic Creative Production Studio",
+    description:
+      "Brand films, commercial video, CGI, and AI content for ambitious brands.",
+    url: SITE,
+    siteName: "Lumen Studio",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lumen — Cinematic Creative Production Studio",
+    description:
+      "Brand films, commercial video, CGI, and AI content for ambitious brands.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className="grain">
+        <SmoothScroll>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </SmoothScroll>
+      </body>
+    </html>
+  );
+}
